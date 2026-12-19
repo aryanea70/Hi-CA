@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi CA — Your Free All-in-One Companion for Exams &amp; Articleship</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0b1220',
+              800: '#111b2e',
+              700: '#1a2742',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { font-family: 'Inter', system-ui, sans-serif; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-navy-800/90 backdrop-blur border-b border-slate-200 dark:border-slate-700/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button onclick="switchTab('dashboard')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white leading-none block">Hi CA</span>
+          <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Your Free All-in-One Companion for Exams &amp; Articleship</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-navy-900/70 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70" id="desktop-nav">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">Dashboard</button>
+        <button data-tab="calculators" onclick="switchTab('calculators')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">Calculators</button>
+        <button data-tab="resources" onclick="switchTab('resources')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">Resource Library</button>
+        <button data-tab="tracker" onclick="switchTab('tracker')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">SPOM &amp; Forms</button>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-navy-700 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Tabs -->
+    <div class="md:hidden border-t border-slate-200 dark:border-slate-700/70 px-2 py-2 flex items-center justify-around gap-1 bg-white dark:bg-navy-800">
+      <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn-mobile flex-1 py-2 px-1 rounded-lg text-xs font-semibold text-center transition-all">Home</button>
+      <button data-tab="calculators" onclick="switchTab('calculators')" class="nav-btn-mobile flex-1 py-2 px-1 rounded-lg text-xs font-semibold text-center transition-all">Calculators</button>
+      <button data-tab="resources" onclick="switchTab('resources')" class="nav-btn-mobile flex-1 py-2 px-1 rounded-lg text-xs font-semibold text-center transition-all">Library</button>
+      <button data-tab="tracker" onclick="switchTab('tracker')" class="nav-btn-mobile flex-1 py-2 px-1 rounded-lg text-xs font-semibold text-center transition-all">Tracker</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: DASHBOARD / HOME ==================== -->
+    <section id="view-dashboard" class="tab-view fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 shadow-xl border border-slate-700/60">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/25 blur-3xl pointer-events-none"></div>
+        <div class="relative max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            100% Free &bull; Zero Ads &bull; Runs Locally in Browser
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Hi CA
+          </h1>
+          <p class="text-lg sm:text-xl font-semibold text-emerald-300 tracking-tight -mt-2">
+            Your Free All-in-One Companion for Exams &amp; Articleship
+          </p>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Built for Indian Chartered Accountancy aspirants and articleship trainees. Access instant GST, TDS &amp; Depreciation calculators, audit checklists, Power Query templates, drafting vaults, and your SPOM progress tracker.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('calculators')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              Open Calculators
+            </button>
+            <button onclick="switchTab('resources')" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+              Browse Resource Library
+            </button>
+            <button onclick="switchTab('tracker')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              SPOM &amp; Forms Tracker
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Summary Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-navy-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Free Templates</div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">10+</div>
+          <div class="mt-1 text-xs text-emerald-600 dark:text-emerald-400 font-medium">Audit, GST &amp; Drafting</div>
+        </div>
+        <div class="bg-white dark:bg-navy-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Interactive Tools</div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">3</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">GST, TDS &amp; Depreciation</div>
+        </div>
+        <div class="bg-white dark:bg-navy-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Study Levels</div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">All 3</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">Foundation, Inter, Final</div>
+        </div>
+        <div class="bg-white dark:bg-navy-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Platform Cost</div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">₹0</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">Free Forever for Students</div>
+        </div>
+      </div>
+
+      <!-- Featured Quick-Access Cards -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Featured Articleship Toolkit</h2>
+          <button onclick="switchTab('resources')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">View all &rarr;</button>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Featured 1 -->
+          <div class="bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/70 shadow-sm hover:border-emerald-400 dark:hover:border-emerald-500/60 transition-all flex flex-col justify-between gap-4">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Power Query Template</span>
+              <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">GSTR-2B vs Books / Table 8A</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Automated reconciliation guide matching invoice numbers, dates, and GSTINs with mismatch tagging for ITC verification and GSTR-9.
+              </p>
+            </div>
+            <button onclick="openResourceById('res-gstr2b')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 dark:bg-navy-700 dark:hover:bg-emerald-500/15 text-slate-800 dark:text-slate-100 hover:text-emerald-700 dark:hover:text-emerald-300 font-semibold text-sm transition-colors">
+              Preview Guide &rarr;
+            </button>
+          </div>
+
+          <!-- Featured 2 -->
+          <div class="bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/70 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500/60 transition-all flex flex-col justify-between gap-4">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Tax Audit Checklist</span>
+              <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Form 3CD Clause-wise Checklist</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Structured clause-by-clause review sheet covering Clauses 1–44, MSME 43B(h) disclosures, TDS defaults, and documentation requirements.
+              </p>
+            </div>
+            <button onclick="openResourceById('res-3cd')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-navy-700 dark:hover:bg-indigo-500/15 text-slate-800 dark:text-slate-100 hover:text-indigo-700 dark:hover:text-indigo-300 font-semibold text-sm transition-colors">
+              Preview Checklist &rarr;
+            </button>
+          </div>
+
+          <!-- Featured 3 -->
+          <div class="bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/70 shadow-sm hover:border-amber-400 dark:hover:border-amber-500/60 transition-all flex flex-col justify-between gap-4">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Drafting Vault</span>
+              <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">MRL &amp; Engagement Letters</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Editable Management Representation Letter (SA 580) and Statutory/Tax Audit Engagement Letter (SA 210) templates ready to copy.
+              </p>
+            </div>
+            <button onclick="openResourceById('res-mrl')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-50 dark:bg-navy-700 dark:hover:bg-amber-500/15 text-slate-800 dark:text-slate-100 hover:text-amber-700 dark:hover:text-amber-300 font-semibold text-sm transition-colors">
+              Preview Drafts &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy Banner -->
+      <div class="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
+        <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <p class="text-sm text-emerald-900 dark:text-emerald-200">
+          <span class="font-semibold">Client Data Privacy First:</span> All calculators and trackers on Hi CA run 100% locally in your browser. Zero client figures, tax amounts, or checklists are uploaded to any server.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ARTICLESHIP CALCULATORS ==================== -->
+    <section id="view-calculators" class="tab-view hidden fade-in space-y-6">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Articleship Calculators</h1>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Fast, ad-free browser utilities for day-to-day compliance &amp; audit office work.</p>
+      </div>
+
+      <!-- Calculator Sub-navigation -->
+      <div class="flex flex-wrap gap-2">
+        <button data-calc="gst" onclick="switchCalc('gst')" class="calc-sub-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border">GST Late Fee &amp; Interest</button>
+        <button data-calc="tds" onclick="switchCalc('tds')" class="calc-sub-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border">TDS Quick Finder &amp; Calc</button>
+        <button data-calc="dep" onclick="switchCalc('dep')" class="calc-sub-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border">Depreciation (WDV vs SLM)</button>
+      </div>
+
+      <!-- 2A: GST Late Fee & Interest Calculator -->
+      <div id="calc-gst" class="calc-panel grid lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-5">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">GST Late Fee &amp; Interest Calculator</h2>
+          <div class="space-y-4">
+            <div>
+              <label for="gst-return-type" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Return Type</label>
+              <select id="gst-return-type" oninput="calculateGST()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-900 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="3b-regular">GSTR-3B (Regular — with Tax Liability)</option>
+                <option value="3b-nil">GSTR-3B (Nil Return)</option>
+                <option value="gstr-1">GSTR-1 (Outward Supplies)</option>
+              </select>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="gst-tax" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Net Tax Payable in Cash (₹)</label>
+                <input id="gst-tax" type="number" min="0" value="50000" oninput="calculateGST()" placeholder="e.g. 50000" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-900 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label for="gst-days" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Days Delayed</label>
+                <input id="gst-days" type="number" min="0" value="15" oninput="calculateGST()" placeholder="e.g. 15" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-900 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-50 dark:bg-navy-900/60 rounded-xl p-4 border border-slate-200 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-400 space-y-1">
+            <p class="font-semibold text-slate-700 dark:text-slate-300">Assumptions &amp; Rules Used:</p>
+            <p>&bull; Interest calculated u/s 50(1) @ <strong>18% p.a.</strong> strictly on Net Cash Tax Liability (₹ for GSTR-3B Regular; ₹0 for Nil/GSTR-1).</p>
+            <p>&bull; Late fee: <strong>₹50/day</strong> (₹25 CGST + ₹25 SGST) for regular returns, or <strong>₹20/day</strong> (₹10 + ₹10) for Nil returns, capped at ₹5,000 standard cap (₹500 for Nil GSTR-3B).</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Calculation Summary</div>
+            <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+              <span class="text-sm text-slate-300">Interest @ 18% p.a.</span>
+              <span id="gst-out-interest" class="text-lg font-bold">₹0</span>
+            </div>
+            <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+              <span class="text-sm text-slate-300">Late Fee (Capped)</span>
+              <span id="gst-out-latefee" class="text-lg font-bold">₹0</span>
+            </div>
+            <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+              <span class="text-sm text-slate-300">Net Tax in Cash</span>
+              <span id="gst-out-tax" class="text-lg font-bold">₹0</span>
+            </div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+            <div class="text-xs text-slate-300">Total Payable (Tax + Interest + Late Fee)</div>
+            <div id="gst-out-total" class="text-3xl font-extrabold text-emerald-400 mt-1">₹0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B: TDS Quick Finder & Calculator -->
+      <div id="calc-tds" class="calc-panel hidden grid lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-5">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">TDS Quick Finder &amp; Calculator</h2>
+          <div class="space-y-4">
+            <div>
+              <label for="tds-section" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Select TDS Section</label>
+              <select id="tds-section" oninput="calculateTDS()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-900 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="194A">194A — Interest (Other than Securities / Banks)</option>
+                <option value="194C-ind">194C — Contractor (Individual / HUF)</option>
+                <option value="194C-oth">194C — Contractor (Others / Company / Firm)</option>
+                <option value="194H">194H — Commission or Brokerage</option>
+                <option value="194I-pm">194I — Rent (Plant &amp; Machinery)</option>
+                <option value="194I-lb">194I — Rent (Land / Building / Furniture)</option>
+                <option value="194J-tech">194J — Technical Services / Royalty</option>
+                <option value="194J-prof">194J — Professional Fees</option>
+                <option value="194Q">194Q — Purchase of Goods (&gt; ₹50L)</option>
+              </select>
+            </div>
+            <div>
+              <label for="tds-amount" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Payment / Credit Amount (₹)</label>
+              <input id="tds-amount" type="number" min="0" value="120000" oninput="calculateTDS()" placeholder="e.g. 120000" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-900 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <div class="bg-slate-50 dark:bg-navy-900/60 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Applicable Threshold Limit</div>
+              <div id="tds-out-threshold" class="text-base font-bold text-slate-900 dark:text-white mt-0.5">₹0</div>
+            </div>
+            <div class="bg-slate-50 dark:bg-navy-900/60 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Standard TDS Rate (with PAN)</div>
+              <div id="tds-out-rate" class="text-base font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">0%</div>
+            </div>
+          </div>
+          <p id="tds-note" class="text-xs text-slate-500 dark:text-slate-400"></p>
+        </div>
+
+        <div class="lg:col-span-2 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">TDS Summary</span>
+              <span id="tds-status-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Applicable</span>
+            </div>
+            <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+              <span class="text-sm text-slate-300">Gross Payment</span>
+              <span id="tds-out-gross" class="text-lg font-bold">₹0</span>
+            </div>
+            <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+              <span class="text-sm text-slate-300">TDS to Deduct</span>
+              <span id="tds-out-tax" class="text-lg font-bold text-amber-300">₹0</span>
+            </div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+            <div class="text-xs text-slate-300">Net Payable to Vendor / Payee</div>
+            <div id="tds-out-net" class="text-3xl font-extrabold text-emerald-400 mt-1">₹0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2C: Depreciation Calculator (WDV vs SLM) -->
+      <div id="calc-dep" class="calc-panel hidden grid lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-5">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Depreciation Calculator (WDV vs SLM)</h2>
+          <div class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="dep-block" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Asset Block (IT Act Rates)</label>
+                <select id="dep-block" oninput="calculateDep()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-900 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <option value="15">Plant &amp; Machinery (15%)</option>
+                  <option value="40">Computers &amp; Software (40%)</option>
+                  <option value="10">Furniture &amp; Fittings (10%)</option>
+                  <option value="10-bldg">Building — Commercial (10%)</option>
+                </select>
+              </div>
+              <div>
+                <label for="dep-cost" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Cost of Asset (₹)</label>
+                <input id="dep-cost" type="number" min="0" value="200000" oninput="calculateDep()" placeholder="e.g. 200000" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-900 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="dep-usage" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Put to Use Period</label>
+                <select id="dep-usage" oninput="calculateDep()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-900 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <option value="full">180 Days or More (Full Year Rate)</option>
+                  <option value="half">Less than 180 Days (50% of Rate)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Method</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btn-wdv" onclick="setDepMethod('WDV')" class="py-2.5 rounded-xl text-sm font-semibold border transition-all">WDV</button>
+                  <button type="button" id="btn-slm" onclick="setDepMethod('SLM')" class="py-2.5 rounded-xl text-sm font-semibold border transition-all">SLM</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-50 dark:bg-navy-900/60 rounded-xl p-4 border border-slate-200 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-400">
+            <strong>Note:</strong> In Year 1, WDV and SLM yield the same depreciation amount for a new asset when calculated on original cost. The difference appears from Year 2 onwards (shown on the right).
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Schedule Preview (<span id="dep-out-method">WDV</span>)</div>
+            <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+              <span class="text-sm text-slate-300">Effective Year 1 Rate</span>
+              <span id="dep-out-rate" class="text-lg font-bold">15%</span>
+            </div>
+            <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+              <span class="text-sm text-slate-300">Year 1 Depreciation</span>
+              <span id="dep-out-y1" class="text-lg font-bold text-amber-300">₹0</span>
+            </div>
+            <div class="flex justify-between items-center py-2.5 border-b border-white/10">
+              <span class="text-sm text-slate-300">Year 2 Est. Depreciation</span>
+              <span id="dep-out-y2" class="text-base font-semibold text-slate-200">₹0</span>
+            </div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+            <div class="text-xs text-slate-300">Closing WDV (End of Year 1)</div>
+            <div id="dep-out-closing" class="text-3xl font-extrabold text-emerald-400 mt-1">₹0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESOURCE LIBRARY ==================== -->
+    <section id="view-resources" class="tab-view hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Resource Library</h1>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Templates, checklists, drafting vaults &amp; guides curated for CA students and articles.</p>
+        </div>
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          Showing <span id="resource-count" class="text-indigo-600 dark:text-indigo-400">10</span> resources
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="bg-white dark:bg-navy-800 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-4">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="resource-search" type="text" oninput="renderResources()" placeholder="Search templates, Form 3CD, GSTR-2B, LFAR, resume, Tally..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-navy-900 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center gap-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Category:</span>
+            <button data-cat="All" onclick="setCatFilter('All')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">All</button>
+            <button data-cat="Foundation" onclick="setCatFilter('Foundation')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Foundation</button>
+            <button data-cat="Inter" onclick="setCatFilter('Inter')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Inter</button>
+            <button data-cat="Final" onclick="setCatFilter('Final')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Final</button>
+            <button data-cat="Articleship" onclick="setCatFilter('Articleship')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Articleship</button>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap md:ml-auto">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Type:</span>
+            <button data-type="All" onclick="setTypeFilter('All')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">All</button>
+            <button data-type="Template" onclick="setTypeFilter('Template')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Template</button>
+            <button data-type="Checklist" onclick="setTypeFilter('Checklist')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Checklist</button>
+            <button data-type="Drafting" onclick="setTypeFilter('Drafting')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Drafting</button>
+            <button data-type="Guide" onclick="setTypeFilter('Guide')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resource Grid -->
+      <div id="resource-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: SPOM & ICAI FORMS TRACKER ==================== -->
+    <section id="view-tracker" class="tab-view hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">SPOM &amp; ICAI Forms Tracker</h1>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Tick off completed modules &amp; forms. Your progress saves automatically in your browser.</p>
+        </div>
+        <button onclick="resetTracker()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+          Reset Progress
+        </button>
+      </div>
+
+      <!-- Overall Progress Card -->
+      <div class="bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall Completion</div>
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5"><span id="tracker-done-count">0</span> / <span id="tracker-total-count">9</span> Completed</div>
+          </div>
+          <div id="tracker-percent" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+        </div>
+        <div class="w-full h-3 bg-slate-200 dark:bg-navy-900 rounded-full overflow-hidden">
+          <div id="tracker-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Checklist Sections -->
+      <div id="tracker-sections" class="grid md:grid-cols-3 gap-5"></div>
+
+      <!-- Privacy Notice -->
+      <div class="bg-slate-100 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/70 rounded-2xl p-4 flex items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+        <svg class="w-5 h-5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span><strong>Privacy Guarantee:</strong> All calculators and checklist ticks run 100% locally in your browser via <code class="font-mono text-xs bg-slate-200 dark:bg-navy-900 px-1.5 py-0.5 rounded">localStorage</code>. No data is uploaded or stored on any server.</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-700/70 bg-white dark:bg-navy-800/60 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div><strong>Hi CA</strong> — Your Free All-in-One Companion for Exams &amp; Articleship (₹0 Forever)</div>
+      <div>Disclaimer: Verify latest circulars, tax rates &amp; ICAI notifications before filing.</div>
+    </div>
+  </footer>
+
+  <!-- Resource Preview Modal -->
+  <div id="resource-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white dark:bg-navy-800 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="modal-cat" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300"></span>
+            <span id="modal-type" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"></span>
+          </div>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">What's Inside</h4>
+          <ul id="modal-items" class="space-y-2 text-sm text-slate-700 dark:text-slate-200"></ul>
+        </div>
+        <div id="modal-draft-wrap" class="hidden">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Sample Preview / Snippet</h4>
+          <pre id="modal-draft" class="bg-slate-100 dark:bg-navy-900 rounded-xl p-4 text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap border border-slate-200 dark:border-slate-700 font-mono"></pre>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900/50 flex flex-wrap justify-end gap-2.5">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-700">Close</button>
+        <button onclick="copyModalContent()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors">Copy Draft / Outline</button>
+        <button onclick="simulateDownload()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-semibold transition-colors">Download Template</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold">
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    const TDS_SECTIONS = {
+      '194A': { threshold: 40000, rate: 10, note: 'Threshold ₹40,000 (₹50,000 for senior citizens) for bank/post office interest; ₹5,000 for others.' },
+      '194C-ind': { threshold: 30000, rate: 1, note: 'Single payment > ₹30,000 OR aggregate annual payments > ₹1,00,000.' },
+      '194C-oth': { threshold: 30000, rate: 2, note: 'Single payment > ₹30,000 OR aggregate annual payments > ₹1,00,000.' },
+      '194H': { threshold: 15000, rate: 2, note: 'Commission or brokerage threshold ₹15,000 p.a. (rate reduced to 2% w.e.f. Oct 2024).' },
+      '194I-pm': { threshold: 240000, rate: 2, note: 'Aggregate rent paid/credited exceeding ₹2,40,000 per financial year.' },
+      '194I-lb': { threshold: 240000, rate: 10, note: 'Aggregate rent paid/credited exceeding ₹2,40,000 per financial year.' },
+      '194J-tech': { threshold: 30000, rate: 2, note: 'Fees for technical services / call centre / specific royalty exceeding ₹30,000 p.a.' },
+      '194J-prof': { threshold: 30000, rate: 10, note: 'Fees for professional services / director sitting fees exceeding ₹30,000 p.a.' },
+      '194Q': { threshold: 5000000, rate: 0.1, note: 'Applies at 0.1% on purchase value EXCEEDING ₹50,00,000 in a financial year.' }
+    };
+
+    const RESOURCES = [
+      {
+        id: 'res-gstr2b',
+        title: 'GSTR-2B vs. GSTR-9 Table 8A Power Query Template',
+        category: 'Articleship',
+        type: 'Template',
+        desc: 'Step-by-step Excel Power Query workflow to normalize invoice numbers, match GSTINs, and automatically flag ITC mismatches.',
+        items: ['Standardized Purchase Register & GSTR-2B import tables', 'Fuzzy & exact invoice number normalization steps', 'Summary pivot comparing Books vs 2B vs Table 8A', 'Exception buckets: Missing in 2B, Missing in Books, Value Diff'],
+        snippet: 'Power Query Step Hint:\nText.Remove(Text.Upper([InvoiceNo]), {"-", "/", " ", "0"})'
+      },
+      {
+        id: 'res-3cd',
+        title: 'Form 3CD Clause-wise Checklist',
+        category: 'Articleship',
+        type: 'Checklist',
+        desc: 'Comprehensive tax audit review sheet covering Clauses 1–44 with working paper references and sign-off columns.',
+        items: ['Clauses 1–20: Basic details, Method of accounting, Sec 40A(3)', 'Clause 22: MSME interest & Sec 43B(h) 45-day check', 'Clause 34: TDS/TCS compliance & Form 26AS tie-up', 'Clause 44: GST registered vs unregistered breakup'],
+        snippet: 'Status Key: [ ] Pending  [W] Work in Progress  [C] Verified & Tied to WP'
+      },
+      {
+        id: 'res-lfar',
+        title: 'Bank Audit LFAR Checklist',
+        category: 'Articleship',
+        type: 'Checklist',
+        desc: 'Practical branch statutory audit checklist aligned with ICAI Long Form Audit Report (LFAR) format.',
+        items: ['Advances: IRAC norms, NPA classification & stock audit reports', 'Credit monitoring, renewal delays & documentation gaps', 'KYC / AML verification & cash retention limit checks', 'Fixed assets, suspense accounts & locker verification'],
+        snippet: ''
+      },
+      {
+        id: 'res-fa',
+        title: 'Fixed Asset & Depreciation Schedule (Co. Act vs IT Act)',
+        category: 'Inter',
+        type: 'Template',
+        desc: 'Dual-track Excel schedule comparing Companies Act Schedule II useful life vs Income Tax Act WDV blocks for Deferred Tax.',
+        items: ['Asset register with Put-to-Use date & 180-day flag', 'Auto WDV / SLM formula structure', 'Timing difference & DTA/DTL working sheet', 'Disclosure notes ready for Schedule III'],
+        snippet: ''
+      },
+      {
+        id: 'res-mrl',
+        title: 'Audit Engagement Letter & MRL Templates',
+        category: 'Articleship',
+        type: 'Drafting',
+        desc: 'Editable Management Representation Letter (SA 580) and Engagement Letter (SA 210) drafts ready for client letterhead.',
+        items: ['SA 210 Statutory & Tax Audit Engagement Letter', 'SA 580 General & Specific MRL clauses', 'Related party & contingent liability confirmations', 'Going concern & subsequent events representation'],
+        snippet: 'To,\n[Name of Audit Firm], Chartered Accountants\n\nSubject: Management Representation Letter for FY 20XX-XX\n\nWe confirm that the financial statements are free from material misstatement...'
+      },
+      {
+        id: 'res-confirm',
+        title: 'Debtors / Creditors Confirmation Drafts',
+        category: 'Articleship',
+        type: 'Drafting',
+        desc: 'Ready-to-email external balance confirmation templates under SA 505 for trade receivables, payables, and bank loans.',
+        items: ['Positive confirmation request for debtors', 'Negative confirmation format for small balances', 'Direct reply instruction block for auditor email', 'Follow-up reminder email draft'],
+        snippet: 'Subject: Balance Confirmation Request as on 31st March 20XX — [Client Name]\n\nPlease confirm directly to our auditors at [auditor@firm.com] whether the balance of Rs. [Amount] agrees with your books.'
+      },
+      {
+        id: 'res-notice',
+        title: 'Reply to GST / IT Notice Templates',
+        category: 'Final',
+        type: 'Drafting',
+        desc: 'Structured response frameworks for common GST ASMT-10 ITC mismatches and Income Tax Sec 143(1)/139(9) notices.',
+        items: ['ASMT-10 reply format with reconciliation annexure index', 'Sec 139(9) defective return rectification response', 'Basic legal submission structure & prayer clause', 'Checklist of supporting PDF attachments'],
+        snippet: 'Respected Sir/Madam,\nRef: Notice No. [XXX] dated [DD/MM/YYYY]\n\nWith reference to the above notice, we submit our point-wise reconciliation as follows...'
+      },
+      {
+        id: 'res-icai',
+        title: 'ICAI Study Material & RTP/MTP Quick Links',
+        category: 'Foundation',
+        type: 'Guide',
+        desc: 'Curated directory of official ICAI BoS Knowledge Portal study materials, RTPs, MTPs, and amendment booklets.',
+        items: ['Foundation Paper 1–4 official syllabus links', 'Inter Groups I & II study modules & MTPs', 'Final Groups I & II revision test papers', 'SPOM & Case Scenario booklet reminders'],
+        snippet: 'Official Portal: https://boslive.icai.org/\n(Always download directly from ICAI BoS for the latest amended edition.)'
+      },
+      {
+        id: 'res-shortcuts',
+        title: 'Power Query & TallyPrime Shortcuts Guide',
+        category: 'Articleship',
+        type: 'Guide',
+        desc: 'High-speed office cheat sheet covering TallyPrime audit navigation keys and essential Excel Power Query shortcuts.',
+        items: ['TallyPrime: Alt+G (Go To), F2 (Date), Alt+F1 (Detailed)', 'Excel: Ctrl+Shift+L, Alt+N+V (Pivot), Ctrl+T (Table)', 'Power Query: Unpivot Columns, Merge Queries, Trim/Clean', 'Data cleaning tips before importing to Excel'],
+        snippet: 'Top TallyPrime Keys:\n• Alt + G : Go To any report\n• Alt + E : Export to Excel/PDF\n• Ctrl + A : Accept/Save screen'
+      },
+      {
+        id: 'res-resume',
+        title: 'CA Articleship & Industrial Training Resume Template',
+        category: 'Inter',
+        type: 'Template',
+        desc: 'Clean, ATS-friendly single-page resume structure tailored for Big 4, mid-size firms, and industrial training applications.',
+        items: ['Education & attempt status table layout', 'Key skills section (Tally, Excel, Power Query, GST/TDS)', 'Action-verb bullet templates for audit & tax experience', 'Email cover note template for HR/Partners'],
+        snippet: 'TIP: Keep it 1 page, export as PDF, and name it: FirstName_LastName_CA_Articleship_Resume.pdf'
+      }
+    ];
+
+    const TRACKER_DATA = [
+      {
+        id: 'sec-spom',
+        title: 'SPOM Modules',
+        badge: 'Self-Paced',
+        items: [
+          { id: 'spom-a', label: 'Set A — Corporate & Economic Laws' },
+          { id: 'spom-b', label: 'Set B — Strategic Cost & Performance Mgmt (SCPM)' },
+          { id: 'spom-c', label: 'Set C — Elective Module' },
+          { id: 'spom-d', label: 'Set D — Multi-disciplinary Module' }
+        ]
+      },
+      {
+        id: 'sec-icitss',
+        title: 'Advanced ICITSS',
+        badge: 'Mandatory',
+        items: [
+          { id: 'adv-mcs', label: 'Management & Communication Skills (MCS)' },
+          { id: 'adv-itt', label: 'Advanced Information Technology (ITT)' }
+        ]
+      },
+      {
+        id: 'sec-forms',
+        title: 'Key Articleship Forms',
+        badge: 'SSP Portal',
+        items: [
+          { id: 'form-102-103', label: 'Form 102 / 103 — Articleship Registration' },
+          { id: 'form-108', label: 'Form 108 — Completion of Articleship' },
+          { id: 'form-109', label: 'Form 109 — Termination / Transfer' }
+        ]
+      }
+    ];
+
+    // ==================== STATE ====================
+    let currentTab = 'dashboard';
+    let currentCalc = 'gst';
+    let depMethod = 'WDV';
+    let catFilter = 'All';
+    let typeFilter = 'All';
+    let activeModalResource = null;
+    const TRACKER_STORAGE_KEY = 'cahub_spom_tracker_v1';
+
+    // ==================== THEME ====================
+    function initTheme() {
+      const saved = localStorage.getItem('cahub_theme');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('cahub_theme', isDark ? 'dark' : 'light');
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = 'nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all ' +
+          (active ? 'bg-white dark:bg-navy-700 text-indigo-600 dark:text-emerald-400 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white');
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = 'nav-btn-mobile flex-1 py-2 px-1 rounded-lg text-xs font-semibold text-center transition-all ' +
+          (active ? 'bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400');
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== FORMATTER ====================
+    const formatINR = (num) => {
+      const n = Math.round(Number(num) || 0);
+      return '₹' + n.toLocaleString('en-IN');
+    };
+
+    // ==================== CALCULATORS ====================
+    function switchCalc(calcId) {
+      currentCalc = calcId;
+      document.querySelectorAll('.calc-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('calc-' + calcId).classList.remove('hidden');
+
+      document.querySelectorAll('.calc-sub-btn').forEach(btn => {
+        const active = btn.dataset.calc === calcId;
+        btn.className = 'calc-sub-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border ' +
+          (active
+            ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+            : 'bg-white dark:bg-navy-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-400');
+      });
+    }
+
+    function calculateGST() {
+      const type = document.getElementById('gst-return-type').value;
+      const tax = Math.max(0, parseFloat(document.getElementById('gst-tax').value) || 0);
+      const days = Math.max(0, parseInt(document.getElementById('gst-days').value, 10) || 0);
+
+      let interest = 0;
+      let lateFee = 0;
+      let effectiveTax = type === '3b-regular' ? tax : 0;
+
+      if (type === '3b-regular') {
+        interest = effectiveTax * 0.18 * (days / 365);
+        lateFee = Math.min(days * 50, 5000);
+      } else if (type === '3b-nil') {
+        interest = 0;
+        lateFee = Math.min(days * 20, 500);
+      } else {
+        interest = 0;
+        lateFee = Math.min(days * 50, 5000);
+      }
+
+      const total = effectiveTax + interest + lateFee;
+      document.getElementById('gst-out-interest').textContent = formatINR(interest);
+      document.getElementById('gst-out-latefee').textContent = formatINR(lateFee);
+      document.getElementById('gst-out-tax').textContent = formatINR(effectiveTax);
+      document.getElementById('gst-out-total').textContent = formatINR(total);
+    }
+
+    function calculateTDS() {
+      const sec = document.getElementById('tds-section').value;
+      const amount = Math.max(0, parseFloat(document.getElementById('tds-amount').value) || 0);
+      const info = TDS_SECTIONS[sec];
+
+      document.getElementById('tds-out-threshold').textContent = formatINR(info.threshold);
+      document.getElementById('tds-out-rate').textContent = info.rate + '%';
+      document.getElementById('tds-note').textContent = info.note;
+
+      const crossed = amount > info.threshold;
+      let tds = 0;
+      if (crossed) {
+        tds = sec === '194Q' ? (amount - info.threshold) * (info.rate / 100) : amount * (info.rate / 100);
+      }
+
+      const badge = document.getElementById('tds-status-badge');
+      if (crossed) {
+        badge.textContent = 'Threshold Crossed';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      } else {
+        badge.textContent = 'Below Threshold';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-500/30 text-slate-300 border border-slate-400/30';
+      }
+
+      document.getElementById('tds-out-gross').textContent = formatINR(amount);
+      document.getElementById('tds-out-tax').textContent = formatINR(tds);
+      document.getElementById('tds-out-net').textContent = formatINR(amount - tds);
+    }
+
+    function setDepMethod(method) {
+      depMethod = method;
+      const wdvBtn = document.getElementById('btn-wdv');
+      const slmBtn = document.getElementById('btn-slm');
+      const activeCls = 'py-2.5 rounded-xl text-sm font-semibold border transition-all bg-indigo-600 border-indigo-600 text-white';
+      const inactiveCls = 'py-2.5 rounded-xl text-sm font-semibold border transition-all bg-slate-50 dark:bg-navy-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300';
+      wdvBtn.className = method === 'WDV' ? activeCls : inactiveCls;
+      slmBtn.className = method === 'SLM' ? activeCls : inactiveCls;
+      calculateDep();
+    }
+
+    function calculateDep() {
+      const rawBlock = document.getElementById('dep-block').value;
+      const baseRate = parseFloat(rawBlock) || 15;
+      const cost = Math.max(0, parseFloat(document.getElementById('dep-cost').value) || 0);
+      const usage = document.getElementById('dep-usage').value;
+      const effRate = usage === 'half' ? baseRate / 2 : baseRate;
+
+      const y1Dep = cost * (effRate / 100);
+      const closing = Math.max(0, cost - y1Dep);
+      const y2Dep = depMethod === 'WDV' ? closing * (baseRate / 100) : Math.min(closing, cost * (baseRate / 100));
+
+      document.getElementById('dep-out-method').textContent = depMethod;
+      document.getElementById('dep-out-rate').textContent = effRate + '%';
+      document.getElementById('dep-out-y1').textContent = formatINR(y1Dep);
+      document.getElementById('dep-out-y2').textContent = formatINR(y2Dep);
+      document.getElementById('dep-out-closing').textContent = formatINR(closing);
+    }
+
+    // ==================== RESOURCE LIBRARY ====================
+    function setCatFilter(cat) {
+      catFilter = cat;
+      updateFilterPills();
+      renderResources();
+    }
+    function setTypeFilter(type) {
+      typeFilter = type;
+      updateFilterPills();
+      renderResources();
+    }
+    function updateFilterPills() {
+      document.querySelectorAll('.cat-pill').forEach(p => {
+        const active = p.dataset.cat === catFilter;
+        p.className = 'cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all ' +
+          (active ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-slate-50 dark:bg-navy-900 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-indigo-400');
+      });
+      document.querySelectorAll('.type-pill').forEach(p => {
+        const active = p.dataset.type === typeFilter;
+        p.className = 'type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all ' +
+          (active ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-50 dark:bg-navy-900 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-emerald-400');
+      });
+    }
+
+    function renderResources() {
+      const q = (document.getElementById('resource-search').value || '').toLowerCase().trim();
+      const filtered = RESOURCES.filter(r => {
+        const matchCat = catFilter === 'All' || r.category === catFilter;
+        const matchType = typeFilter === 'All' || r.type === typeFilter;
+        const matchQ = !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.category.toLowerCase().includes(q) || r.type.toLowerCase().includes(q);
+        return matchCat && matchType && matchQ;
+      });
+
+      document.getElementById('resource-count').textContent = filtered.length;
+      const grid = document.getElementById('resource-grid');
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-500 dark:text-slate-400 bg-white dark:bg-navy-800 rounded-2xl border border-slate-200 dark:border-slate-700/70">No resources match your search/filters. Try clearing filters.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => `
+        <div onclick="openResourceById('${r.id}')" class="cursor-pointer bg-white dark:bg-navy-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm hover:border-indigo-400 dark:hover:border-emerald-500/60 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${r.category}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${r.type}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${r.title}</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${r.desc}</p>
+          </div>
+          <div class="text-xs font-semibold text-indigo-600 dark:text-emerald-400 flex items-center gap-1 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+            Preview &amp; Access &rarr;
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openResourceById(id) {
+      const r = RESOURCES.find(x => x.id === id);
+      if (!r) return;
+      activeModalResource = r;
+      document.getElementById('modal-cat').textContent = r.category;
+      document.getElementById('modal-type').textContent = r.type;
+      document.getElementById('modal-title').textContent = r.title;
+      document.getElementById('modal-desc').textContent = r.desc;
+      document.getElementById('modal-items').innerHTML = r.items.map(i =>
+        `<li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>${i}</span></li>`
+      ).join('');
+
+      const wrap = document.getElementById('modal-draft-wrap');
+      if (r.snippet) {
+        wrap.classList.remove('hidden');
+        document.getElementById('modal-draft').textContent = r.snippet;
+      } else {
+        wrap.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('resource-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('resource-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'resource-modal') closeModal();
+    }
+
+    function copyModalContent() {
+      if (!activeModalResource) return;
+      const text = activeModalResource.title + '\n\n' +
+        activeModalResource.desc + '\n\n' +
+        activeModalResource.items.map(i => '• ' + i).join('\n') +
+        (activeModalResource.snippet ? '\n\n' + activeModalResource.snippet : '');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Draft / outline copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function simulateDownload() {
+      if (!activeModalResource) return;
+      showToast('Template queued: ' + activeModalResource.title.slice(0, 32) + '...');
+    }
+
+    // ==================== SPOM & FORMS TRACKER ====================
+    function loadTrackerState() {
+      try {
+        return JSON.parse(localStorage.getItem(TRACKER_STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveTrackerState(state) {
+      localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toggleTrackerItem(itemId) {
+      const state = loadTrackerState();
+      state[itemId] = !state[itemId];
+      saveTrackerState(state);
+      renderTracker();
+    }
+
+    function resetTracker() {
+      localStorage.removeItem(TRACKER_STORAGE_KEY);
+      renderTracker();
+      showToast('Tracker progress reset.');
+    }
+
+    function renderTracker() {
+      const state = loadTrackerState();
+      let total = 0;
+      let done = 0;
+
+      const html = TRACKER_DATA.map(sec => {
+        const secDone = sec.items.filter(i => state[i.id]).length;
+        total += sec.items.length;
+        done += secDone;
+
+        return `
+          <div class="bg-white dark:bg-navy-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white">${sec.title}</h3>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${secDone} of ${sec.items.length} done</div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${sec.badge}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${sec.items.map(item => {
+                const checked = !!state[item.id];
+                return `
+                  <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${checked ? 'bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-700/60' : 'bg-slate-50 dark:bg-navy-900/50 border-slate-200 dark:border-slate-700/70 hover:border-indigo-300'}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTrackerItem('${item.id}')" class="mt-0.5 w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+                    <span class="text-sm leading-snug ${checked ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-200 font-medium'}">${item.label}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('tracker-sections').innerHTML = html;
+      document.getElementById('tracker-done-count').textContent = done;
+      document.getElementById('tracker-total-count').textContent = total;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('tracker-percent').textContent = pct + '%';
+      document.getElementById('tracker-bar').style.width = pct + '%';
+    }
+
+    // ==================== TOAST ====================
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2800);
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      switchTab('dashboard');
+      switchCalc('gst');
+      setDepMethod('WDV');
+      calculateGST();
+      calculateTDS();
+      calculateDep();
+      updateFilterPills();
+      renderResources();
+      renderTracker();
+    });
+  </script>
+</body>
+</html>
