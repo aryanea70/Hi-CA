@@ -426,77 +426,83 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Resource Library</h1>
-          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Templates, checklists, drafting vaults &amp; guides curated for CA students and articles.</p>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Subject-wise past 10 attempts question papers, templates, checklists &amp; drafting vaults.</p>
         </div>
-        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <div id="vault-count-wrap" class="hidden text-xs font-semibold text-slate-500 dark:text-slate-400">
           Showing <span id="resource-count" class="text-indigo-600 dark:text-indigo-400">10</span> resources
         </div>
       </div>
 
-      <!-- Search & Filters -->
-      <div class="bg-white dark:bg-navy-800 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-4">
-        <div class="relative">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input id="resource-search" type="text" oninput="renderResources()" placeholder="Search templates, Form 3CD, GSTR-2B, LFAR, resume, Tally..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-navy-900 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
-        </div>
-
-        <div class="flex flex-col md:flex-row md:items-center gap-4">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Category:</span>
-            <button data-cat="All" onclick="setCatFilter('All')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">All</button>
-            <button data-cat="Foundation" onclick="setCatFilter('Foundation')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Foundation</button>
-            <button data-cat="Inter" onclick="setCatFilter('Inter')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Inter</button>
-            <button data-cat="Final" onclick="setCatFilter('Final')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Final</button>
-            <button data-cat="Articleship" onclick="setCatFilter('Articleship')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Articleship</button>
-          </div>
-          <div class="flex items-center gap-2 flex-wrap md:ml-auto">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Type:</span>
-            <button data-type="All" onclick="setTypeFilter('All')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">All</button>
-            <button data-type="Template" onclick="setTypeFilter('Template')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Template</button>
-            <button data-type="Checklist" onclick="setTypeFilter('Checklist')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Checklist</button>
-            <button data-type="Drafting" onclick="setTypeFilter('Drafting')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Drafting</button>
-            <button data-type="Guide" onclick="setTypeFilter('Guide')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Guide</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Resource Grid -->
-      <div id="resource-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- ==================== VIEW 4: SPOM & ICAI FORMS TRACKER ==================== -->
-    <section id="view-tracker" class="tab-view hidden fade-in space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">SPOM &amp; ICAI Forms Tracker</h1>
-          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Tick off completed modules &amp; forms. Your progress saves automatically in your browser.</p>
-        </div>
-        <button onclick="resetTracker()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
-          Reset Progress
+      <!-- Resource Library Sub-view Toggle -->
+      <div class="inline-flex flex-wrap gap-1.5 bg-slate-200/70 dark:bg-navy-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700/70">
+        <button id="res-sub-papers" onclick="switchResourceSubView('papers')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          Past 10 Attempts Qn Papers
+        </button>
+        <button id="res-sub-vault" onclick="switchResourceSubView('vault')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+          Templates &amp; Articleship Vault
         </button>
       </div>
 
-      <!-- Overall Progress Card -->
-      <div class="bg-white dark:bg-navy-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-3">
-        <div class="flex items-center justify-between">
+      <!-- SUB-VIEW A: PAST 10 ATTEMPTS QUESTION PAPERS -->
+      <div id="res-view-papers" class="space-y-5 fade-in">
+        <!-- Info Banner -->
+        <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-indigo-900 dark:text-indigo-200">
+          <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall Completion</div>
-            <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5"><span id="tracker-done-count">0</span> / <span id="tracker-total-count">9</span> Completed</div>
+            <span class="font-semibold">How to add your PDFs:</span> Upload your question paper PDF to the <code class="font-mono text-xs bg-white/80 dark:bg-navy-900 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-700">files/</code> folder on GitHub, then paste <code class="font-mono text-xs bg-white/80 dark:bg-navy-900 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-700">"./files/filename.pdf"</code> into the <code class="font-mono text-xs bg-white/80 dark:bg-navy-900 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-700">PAST_PAPERS</code> object inside <code class="font-mono text-xs bg-white/80 dark:bg-navy-900 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-700">index.html</code>.
           </div>
-          <div id="tracker-percent" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
         </div>
-        <div class="w-full h-3 bg-slate-200 dark:bg-navy-900 rounded-full overflow-hidden">
-          <div id="tracker-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+
+        <!-- Level & Group Selectors -->
+        <div class="bg-white dark:bg-navy-800 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Level:</span>
+            <button data-level="Foundation" onclick="setPaperLevel('Foundation')" class="level-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Foundation</button>
+            <button data-level="Intermediate" onclick="setPaperLevel('Intermediate')" class="level-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Intermediate</button>
+            <button data-level="Final" onclick="setPaperLevel('Final')" class="level-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Final</button>
+          </div>
+          <div id="paper-group-bar" class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Group:</span>
+            <button data-group="Group 1" onclick="setPaperGroup('Group 1')" class="group-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Group 1</button>
+            <button data-group="Group 2" onclick="setPaperGroup('Group 2')" class="group-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all">Group 2</button>
+          </div>
         </div>
+
+        <!-- Subject Accordions Container -->
+        <div id="papers-accordion" class="space-y-4"></div>
       </div>
 
-      <!-- Checklist Sections -->
-      <div id="tracker-sections" class="grid md:grid-cols-3 gap-5"></div>
+      <!-- SUB-VIEW B: TEMPLATES & ARTICLESHIP VAULT (EXISTING) -->
+      <div id="res-view-vault" class="hidden space-y-6 fade-in">
+        <!-- Search & Filters -->
+        <div class="bg-white dark:bg-navy-800 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-4">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="resource-search" type="text" oninput="renderResources()" placeholder="Search templates, Form 3CD, GSTR-2B, LFAR, resume, Tally..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-navy-900 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          </div>
 
-      <!-- Privacy Notice -->
-      <div class="bg-slate-100 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/70 rounded-2xl p-4 flex items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-        <svg class="w-5 h-5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        <span><strong>Privacy Guarantee:</strong> All calculators and checklist ticks run 100% locally in your browser via <code class="font-mono text-xs bg-slate-200 dark:bg-navy-900 px-1.5 py-0.5 rounded">localStorage</code>. No data is uploaded or stored on any server.</span>
+          <div class="flex flex-col md:flex-row md:items-center gap-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Category:</span>
+              <button data-cat="All" onclick="setCatFilter('All')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">All</button>
+              <button data-cat="Foundation" onclick="setCatFilter('Foundation')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Foundation</button>
+              <button data-cat="Inter" onclick="setCatFilter('Inter')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Inter</button>
+              <button data-cat="Final" onclick="setCatFilter('Final')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Final</button>
+              <button data-cat="Articleship" onclick="setCatFilter('Articleship')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Articleship</button>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap md:ml-auto">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Type:</span>
+              <button data-type="All" onclick="setTypeFilter('All')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">All</button>
+              <button data-type="Template" onclick="setTypeFilter('Template')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Template</button>
+              <button data-type="Checklist" onclick="setTypeFilter('Checklist')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Checklist</button>
+              <button data-type="Drafting" onclick="setTypeFilter('Drafting')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Drafting</button>
+              <button data-type="Guide" onclick="setTypeFilter('Guide')" class="type-pill px-3 py-1 rounded-full text-xs font-semibold border transition-all">Guide</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resource Grid -->
+        <div id="resource-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
@@ -690,6 +696,53 @@
       }
     ];
 
+    // Helper to generate default empty 10-attempt slots for each subject
+    const ATTEMPTS = [
+      'May 2026', 'Nov 2025', 'May 2025', 'Nov 2024', 'May 2024',
+      'Nov 2023', 'May 2023', 'Nov 2022', 'May 2022', 'Nov 2021'
+    ];
+    function makeEmptyAttempts() {
+      const obj = {};
+      ATTEMPTS.forEach(a => { obj[a] = ''; });
+      return obj;
+    }
+
+    // Paste your PDF paths (e.g. "./files/final-p1-may2026.pdf") inside the attempt quotes below
+    const PAST_PAPERS = {
+      Foundation: {
+        'Papers 1–4': [
+          { code: 'Paper 1', name: 'Accounting', attempts: makeEmptyAttempts() },
+          { code: 'Paper 2', name: 'Business Laws', attempts: makeEmptyAttempts() },
+          { code: 'Paper 3', name: 'Quantitative Aptitude', attempts: makeEmptyAttempts() },
+          { code: 'Paper 4', name: 'Business Economics', attempts: makeEmptyAttempts() }
+        ]
+      },
+      Intermediate: {
+        'Group 1': [
+          { code: 'Paper 1', name: 'Advanced Accounting', attempts: makeEmptyAttempts() },
+          { code: 'Paper 2', name: 'Corporate & Other Laws', attempts: makeEmptyAttempts() },
+          { code: 'Paper 3', name: 'Taxation', attempts: makeEmptyAttempts() }
+        ],
+        'Group 2': [
+          { code: 'Paper 4', name: 'Cost & Management Accounting', attempts: makeEmptyAttempts() },
+          { code: 'Paper 5', name: 'Auditing & Ethics', attempts: makeEmptyAttempts() },
+          { code: 'Paper 6', name: 'Financial Management & Strategic Management', attempts: makeEmptyAttempts() }
+        ]
+      },
+      Final: {
+        'Group 1': [
+          { code: 'Paper 1', name: 'Financial Reporting', attempts: makeEmptyAttempts() },
+          { code: 'Paper 2', name: 'Advanced Financial Management', attempts: makeEmptyAttempts() },
+          { code: 'Paper 3', name: 'Advanced Auditing, Assurance & Professional Ethics', attempts: makeEmptyAttempts() }
+        ],
+        'Group 2': [
+          { code: 'Paper 4', name: 'Direct Tax Laws & International Taxation', attempts: makeEmptyAttempts() },
+          { code: 'Paper 5', name: 'Indirect Tax Laws', attempts: makeEmptyAttempts() },
+          { code: 'Paper 6', name: 'Integrated Business Solutions', attempts: makeEmptyAttempts() }
+        ]
+      }
+    };
+
     // ==================== STATE ====================
     let currentTab = 'dashboard';
     let currentCalc = 'gst';
@@ -697,6 +750,10 @@
     let catFilter = 'All';
     let typeFilter = 'All';
     let activeModalResource = null;
+    let resourceSubView = 'papers';
+    let paperLevel = 'Final';
+    let paperGroup = 'Group 1';
+    let openPaperIndex = 0;
     const TRACKER_STORAGE_KEY = 'cahub_spom_tracker_v1';
 
     // ==================== THEME ====================
@@ -842,6 +899,135 @@
     }
 
     // ==================== RESOURCE LIBRARY ====================
+    function switchResourceSubView(view) {
+      resourceSubView = view;
+      const papersEl = document.getElementById('res-view-papers');
+      const vaultEl = document.getElementById('res-view-vault');
+      const countWrap = document.getElementById('vault-count-wrap');
+      const btnPapers = document.getElementById('res-sub-papers');
+      const btnVault = document.getElementById('res-sub-vault');
+
+      const activeCls = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-navy-700 text-indigo-600 dark:text-emerald-400 shadow-sm';
+      const inactiveCls = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+
+      if (view === 'papers') {
+        papersEl.classList.remove('hidden');
+        vaultEl.classList.add('hidden');
+        countWrap.classList.add('hidden');
+        btnPapers.className = activeCls;
+        btnVault.className = inactiveCls;
+      } else {
+        papersEl.classList.add('hidden');
+        vaultEl.classList.remove('hidden');
+        countWrap.classList.remove('hidden');
+        btnPapers.className = inactiveCls;
+        btnVault.className = activeCls;
+      }
+    }
+
+    function setPaperLevel(level) {
+      paperLevel = level;
+      paperGroup = level === 'Foundation' ? 'Papers 1–4' : 'Group 1';
+      openPaperIndex = 0;
+      renderPastPapers();
+    }
+
+    function setPaperGroup(group) {
+      paperGroup = group;
+      openPaperIndex = 0;
+      renderPastPapers();
+    }
+
+    function togglePaperAccordion(idx) {
+      openPaperIndex = openPaperIndex === idx ? -1 : idx;
+      renderPastPapers();
+    }
+
+    function showAddPdfHint(level, group, paperName, attempt) {
+      showToast(`Upload PDF to files/ & paste link in PAST_PAPERS['${level}']['${group}'] → ${paperName} (${attempt})`);
+    }
+
+    function renderPastPapers() {
+      // Update Level pills
+      document.querySelectorAll('.level-pill').forEach(btn => {
+        const active = btn.dataset.level === paperLevel;
+        btn.className = 'level-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all ' +
+          (active
+            ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+            : 'bg-slate-50 dark:bg-navy-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-indigo-400');
+      });
+
+      // Show Group 1 / Group 2 pills or single "Papers 1–4" pill for Foundation
+      const groupBar = document.getElementById('paper-group-bar');
+      if (paperLevel === 'Foundation') {
+        groupBar.innerHTML = `
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Group:</span>
+          <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border bg-emerald-600 border-emerald-600 text-white shadow-sm">Papers 1–4</span>
+        `;
+      } else {
+        groupBar.innerHTML = `
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Group:</span>
+          <button data-group="Group 1" onclick="setPaperGroup('Group 1')" class="group-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all ${paperGroup === 'Group 1' ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-slate-50 dark:bg-navy-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-emerald-400'}">Group 1</button>
+          <button data-group="Group 2" onclick="setPaperGroup('Group 2')" class="group-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all ${paperGroup === 'Group 2' ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-slate-50 dark:bg-navy-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-emerald-400'}">Group 2</button>
+        `;
+      }
+
+      const subjects = (PAST_PAPERS[paperLevel] && PAST_PAPERS[paperLevel][paperGroup]) || [];
+      const container = document.getElementById('papers-accordion');
+
+      container.innerHTML = subjects.map((subj, idx) => {
+        const isOpen = openPaperIndex === idx;
+        const availableCount = ATTEMPTS.filter(a => subj.attempts[a] && subj.attempts[a].trim() !== '').length;
+
+        const slotsHtml = ATTEMPTS.map(attempt => {
+          const url = (subj.attempts[attempt] || '').trim();
+          const safeName = subj.name.replace(/'/g, "\\'");
+          if (url) {
+            return `
+              <div class="flex flex-col justify-between gap-2.5 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-700/60">
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-100">${attempt}</div>
+                <a href="${url}" download target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+                  Download PDF
+                </a>
+              </div>
+            `;
+          }
+          return `
+            <div class="flex flex-col justify-between gap-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-700/70">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-300">${attempt}</div>
+              <button type="button" onclick="showAddPdfHint('${paperLevel}', '${paperGroup}', '${safeName}', '${attempt}')"
+                class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200/80 hover:bg-indigo-100 dark:bg-navy-700 dark:hover:bg-indigo-500/20 text-slate-600 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300 text-xs font-semibold transition-colors">
+                Add PDF
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white dark:bg-navy-800 rounded-2xl border border-slate-200 dark:border-slate-700/70 shadow-sm overflow-hidden">
+            <button type="button" onclick="togglePaperAccordion(${idx})"
+              class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 dark:hover:bg-navy-700/50 transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="shrink-0 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${subj.code}</span>
+                <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">${subj.name}</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline text-xs font-semibold ${availableCount > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">${availableCount} / 10 PDFs added</span>
+                <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-2">
+                ${slotsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function setCatFilter(cat) {
       catFilter = cat;
       updateFilterPills();
@@ -1052,6 +1238,8 @@
       calculateGST();
       calculateTDS();
       calculateDep();
+      switchResourceSubView('papers');
+      renderPastPapers();
       updateFilterPills();
       renderResources();
       renderTracker();
